@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.bonafide.orders.app-mergeDebugResources-81:/values-v30/values-v30.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Hp\\.gradle\\caches\\9.3.0\\transforms\\0e22ea0d35958b2075b7b8a7e1c8e8e9\\workspace\\transformed\\material3-release\\res\\values-v30\\values-v30.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "72",
+                        "endOffsets": "123"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "com.bonafide.orders.app-debug-83:/xml_locales_config.xml.flat",
+        "source": "com.bonafide.orders.app-main-85:/xml/locales_config.xml"
+    },
+    {
+        "merged": "com.bonafide.orders.app-debug-83:/xml_file_paths.xml.flat",
+        "source": "com.bonafide.orders.app-main-85:/xml/file_paths.xml"
+    },
+    {
+        "merged": "com.bonafide.orders.app-debug-83:/drawable_ic_notification.xml.flat",
+        "source": "com.bonafide.orders.app-main-85:/drawable/ic_notification.xml"
+    }
+]

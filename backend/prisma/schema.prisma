@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  CANCELLED
+}
+
+enum BowlSize {
+  BIG
+  SMALL
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  active       Boolean  @default(true)
+
+  // Feature switches the admin controls for support staff (admins always have everything).
+  createOrders  Boolean @default(true)
+  editOrders    Boolean @default(true)
+  changeStatus  Boolean @default(true)
+  cancelOrders  Boolean @default(false)
+  viewBowlStock Boolean @default(true)
+  viewReports   Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Ids are generated on the phone (offline first), so they are plain strings.
+model Order {
+  id            String      @id
+  orderNumber   Int
+  customerName  String      @default("")
+  status        OrderStatus
+  createdBy     String
+  createdByName String
+  createdAt     DateTime // when the phone created it
+  updatedAt     DateTime // phone clock: used for last-write-wins
+  syncedAt      DateTime    @updatedAt // server clock: used as the pull cursor
+  items         OrderItem[]
+
+  @@index([createdAt])
+  @@index([syncedAt])
+}
+
+model OrderItem {
+  id         Int       @id @default(autoincrement())
+  orderId    String
+  order      Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId Int
+  name       String
+  unitPrice  Int
+  quantity   Int
+  bowlSize   BowlSize?
+
+  @@index([orderId])
+}
+
+model BowlBatch {
+  id         String    @id
+  bigTotal   Int
+  smallTotal Int
+  createdAt  DateTime
+  closedAt   DateTime?
+  createdBy  String
+  updatedAt  DateTime
+  syncedAt   DateTime  @updatedAt
+
+  @@index([syncedAt])
+}
+
+model Setting {
+  key   String @id
+  value Json
+}
+
+model DailyReportLog {
+  date       String   @id // yyyy-mm-dd in IST
+  status     String // SENDING | SENT | SKIPPED_EMPTY | FAILED
+  recipients Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

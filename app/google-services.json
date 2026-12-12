@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "424637439505",
+    "project_id": "bonafide-orders",
+    "storage_bucket": "bonafide-orders.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:424637439505:android:cdf11ba45ae7a68e2e9bb0",
+        "android_client_info": {
+          "package_name": "com.bonafide.orders"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCuOSD9deT1yQCMpJMO80Gam2XMgWwK1Kg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
